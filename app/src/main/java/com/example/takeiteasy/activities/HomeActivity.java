@@ -103,29 +103,75 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void mostrarDialogoIntervalo() {
-        int intervaloActual = NotificationHelper.obtenerIntervalo(this);
-        int seleccionado = 1; // default 30 min
-        for (int i = 0; i < NotificationHelper.INTERVALOS.length; i++) {
-            if (NotificationHelper.INTERVALOS[i] == intervaloActual) {
-                seleccionado = i;
-                break;
-            }
+        // Paso 1 de 3: días lejanos (2+ días antes de la entrega)
+        int actualLejano = NotificationHelper.obtenerIntervalo(this,
+                NotificationHelper.KEY_INTERVALO_LEJANO, NotificationHelper.LEJANO_DEFAULT);
+        int selLejano = 0;
+        for (int i = 0; i < NotificationHelper.INTERVALOS_LEJANO.length; i++) {
+            if (NotificationHelper.INTERVALOS_LEJANO[i] == actualLejano) { selLejano = i; break; }
         }
-        final int[] sel = {seleccionado};
+        final int[] sel1 = {selLejano};
         new android.app.AlertDialog.Builder(this)
-            .setTitle("⏱️ Frecuencia de recordatorios")
-            .setSingleChoiceItems(NotificationHelper.INTERVALOS_LABEL, seleccionado, (d, which) -> {
-                sel[0] = which;
+            .setTitle("📅 Días antes de la entrega (2+ días)\nPaso 1 de 3")
+            .setSingleChoiceItems(NotificationHelper.INTERVALOS_LEJANO_LABEL, selLejano, (d, which) -> {
+                sel1[0] = which;
             })
-            .setPositiveButton("Guardar", (d, w) -> {
-                int minutos = NotificationHelper.INTERVALOS[sel[0]];
-                NotificationHelper.guardarIntervalo(this, minutos);
-                Toast.makeText(this,
-                    "Recordatorios cada " + NotificationHelper.INTERVALOS_LABEL[sel[0]],
-                    Toast.LENGTH_SHORT).show();
-                NotificationHelper.programarAlarmas(this, estudiante);
+            .setPositiveButton("Siguiente →", (d, w) -> {
+                NotificationHelper.guardarIntervalo(this,
+                        NotificationHelper.KEY_INTERVALO_LEJANO,
+                        NotificationHelper.INTERVALOS_LEJANO[sel1[0]]);
+                mostrarDialogoIntervaloManana();
             })
             .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void mostrarDialogoIntervaloManana() {
+        // Paso 2 de 3: día anterior a la entrega
+        int actualManana = NotificationHelper.obtenerIntervalo(this,
+                NotificationHelper.KEY_INTERVALO_MANANA, NotificationHelper.MANANA_DEFAULT);
+        int selManana = 0;
+        for (int i = 0; i < NotificationHelper.INTERVALOS_MANANA.length; i++) {
+            if (NotificationHelper.INTERVALOS_MANANA[i] == actualManana) { selManana = i; break; }
+        }
+        final int[] sel2 = {selManana};
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("⚠️ El día anterior a la entrega\nPaso 2 de 3")
+            .setSingleChoiceItems(NotificationHelper.INTERVALOS_MANANA_LABEL, selManana, (d, which) -> {
+                sel2[0] = which;
+            })
+            .setPositiveButton("Siguiente →", (d, w) -> {
+                NotificationHelper.guardarIntervalo(this,
+                        NotificationHelper.KEY_INTERVALO_MANANA,
+                        NotificationHelper.INTERVALOS_MANANA[sel2[0]]);
+                mostrarDialogoIntervaloHoy();
+            })
+            .setNegativeButton("← Atrás", (d, w) -> mostrarDialogoIntervalo())
+            .show();
+    }
+
+    private void mostrarDialogoIntervaloHoy() {
+        // Paso 3 de 3: mismo día de la entrega
+        int actualHoy = NotificationHelper.obtenerIntervalo(this,
+                NotificationHelper.KEY_INTERVALO_HOY, NotificationHelper.HOY_DEFAULT);
+        int selHoy = 0;
+        for (int i = 0; i < NotificationHelper.INTERVALOS_HOY.length; i++) {
+            if (NotificationHelper.INTERVALOS_HOY[i] == actualHoy) { selHoy = i; break; }
+        }
+        final int[] sel3 = {selHoy};
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("🚨 El mismo día de la entrega\nPaso 3 de 3")
+            .setSingleChoiceItems(NotificationHelper.INTERVALOS_HOY_LABEL, selHoy, (d, which) -> {
+                sel3[0] = which;
+            })
+            .setPositiveButton("Guardar ✓", (d, w) -> {
+                NotificationHelper.guardarIntervalo(this,
+                        NotificationHelper.KEY_INTERVALO_HOY,
+                        NotificationHelper.INTERVALOS_HOY[sel3[0]]);
+                Toast.makeText(this, "✅ Recordatorios configurados", Toast.LENGTH_SHORT).show();
+                NotificationHelper.programarAlarmas(this, estudiante);
+            })
+            .setNegativeButton("← Atrás", (d, w) -> mostrarDialogoIntervaloManana())
             .show();
     }
 
