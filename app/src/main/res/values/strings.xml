@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Take it Easy</string>
+    <string name="login_title">Take it Easy</string>
+    <string name="register">Registrarse</string>
+    <string name="login">Iniciar Sesión</string>
+    <string name="username">Usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="nombres">Nombres</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="correo">Correo electrónico</string>
+    <string name="carrera">Carrera</string>
+    <string name="semestre">Semestre</string>
+    <string name="materias">Mis Materias</string>
+    <string name="inicio">Inicio</string>
+    <string name="recordatorios">Recordatorios</string>
+    <string name="progreso">Progreso</string>
+    <string name="calendario">Calendario</string>
+    <string name="nueva_tarea">Nueva tarea</string>
+    <string name="guardar">Guardar</string>
+    <string name="completadas">Completadas</string>
+    <string name="pendientes">Pendientes</string>
+    <string name="atrasadas">Atrasadas</string>
+    <string name="alta">Alta</string>
+    <string name="media">Media</string>
+    <string name="baja">Baja</string>
+    <string name="nombre">Nombre:</string>
+    <string name="materia">Materia:</string>
+    <string name="fecha">Fecha:</string>
+    <string name="prioridad">Prioridad:</string>
+    <string name="seleccionar">Seleccionar</string>
+    <string name="tipo_actividad">Tipo:</string>
+    <string name="taller">Taller</string>
+    <string name="quiz">Quiz</string>
+    <string name="parcial">Parcial</string>
+    <string name="horario">Horario (ej: Lunes 8:00 am)</string>
+    <string name="profesor">Nombre del profesor</string>
+    <string name="agregar_materia">Agregar Materia</string>
+    <string name="seguimiento">Seguimiento</string>
+    <string name="sin_actividades">Sin actividades</string>
+    <string name="sin_materias">No hay materias aún</string>
+    <string name="tipo_doc">Tipo de documento</string>
+    <string name="edad">Edad</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <string name="no_tienes_cuenta">¿No tienes cuenta?</string>
+</resources>

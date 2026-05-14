@@ -1,0 +1,199 @@
+package com.example.takeiteasy.activities;
+
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.view.*;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+import com.example.takeiteasy.R;
+import com.example.takeiteasy.model.Actividad.*;
+import com.example.takeiteasy.model.InicioSesion.Usuario;
+import com.example.takeiteasy.model.Materia.Materia;
+import com.example.takeiteasy.model.Persona.Estudiante;
+import com.example.takeiteasy.Servicio.ListaEnlazada.*;
+import com.example.takeiteasy.storage.DataManager;
+import com.example.takeiteasy.Servicio.StatusBarUtils;
+import java.text.SimpleDateFormat;
+import java.util.*;
+
+public class CalendarioActivity extends AppCompatActivity {
+    private GridLayout gridCalendar;
+    private TextView tvMonthYear, tvSelectedDay;
+    private LinearLayout containerEventos;
+    private DataManager dataManager;
+    private Estudiante estudiante;
+    private Calendar currentCal = Calendar.getInstance();
+    private int selectedDay = -1;
+
+    private static final String[] MESES = {"Enero","Febrero","Marzo","Abril","Mayo","Junio",
+            "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_calendario);
+        StatusBarUtils.applyStatusBarPadding(this, findViewById(R.id.headerBar));
+
+        dataManager = new DataManager(this);
+        gridCalendar = findViewById(R.id.gridCalendar);
+        tvMonthYear = findViewById(R.id.tvMonthYear);
+        tvSelectedDay = findViewById(R.id.tvSelectedDay);
+        containerEventos = findViewById(R.id.containerEventos);
+
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnPrevMonth).setOnClickListener(v -> {
+            currentCal.add(Calendar.MONTH, -1);
+            renderCalendar();
+        });
+        findViewById(R.id.btnNextMonth).setOnClickListener(v -> {
+            currentCal.add(Calendar.MONTH, 1);
+            renderCalendar();
+        });
+
+        Usuario u = dataManager.getLoggedUsuario();
+        if (u == null) { finish(); return; }
+        estudiante = (Estudiante) u.getPersona();
+
+        selectedDay = Calendar.getInstance().get(Calendar.DAY_OF_MONTH);
+        renderCalendar();
+    }
+
+    private Map<String, List<String>> buildEventMap() {
+        Map<String, List<String>> map = new HashMap<>();
+        if (estudiante == null || estudiante.getMateriasCursando() == null) return map;
+        Nodo<Materia> nM = estudiante.getMateriasCursando().getCabeza();
+        while (nM != null) {
+            Materia m = nM.getDato();
+            if (m.getActividades() != null) {
+                Nodo<Actividad> nA = m.getActividades().getCabeza();
+                while (nA != null) {
+                    Actividad a = nA.getDato();
+                    String fecha = a.getFechaEntrega(); // dd/MM/yyyy
+                    if (fecha != null && !fecha.isEmpty()) {
+                        if (!map.containsKey(fecha)) map.put(fecha, new ArrayList<>());
+                        String tipo = (a instanceof Parcial) ? "📝 Parcial" :
+                                (a instanceof Quiz) ? "✏️ Quiz" : "📋 Taller";
+                        map.get(fecha).add(tipo + " · " + m.getNombre());
+                    }
+                    nA = nA.getSiguiente();
+                }
+            }
+            nM = nM.getSiguiente();
+        }
+        return map;
+    }
+
+    private void renderCalendar() {
+        int year = currentCal.get(Calendar.YEAR);
+        int month = currentCal.get(Calendar.MONTH);
+        tvMonthYear.setText(MESES[month] + " " + year);
+        gridCalendar.removeAllViews();
+
+        Map<String, List<String>> eventMap = buildEventMap();
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(year, month, 1);
+        int firstDow = cal.get(Calendar.DAY_OF_WEEK) - 1; // 0=Sun
+        int daysInMonth = cal.getActualMaximum(Calendar.DAY_OF_MONTH);
+
+        int todayYear = Calendar.getInstance().get(Calendar.YEAR);
+        int todayMonth = Calendar.getInstance().get(Calendar.MONTH);
+        int todayDay = Calendar.getInstance().get(Calendar.DAY_OF_MONTH);
+
+        // Empty cells for first week
+        for (int i = 0; i < firstDow; i++) {
+            TextView empty = new TextView(this);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = 0;
+            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            lp.rowSpec = GridLayout.spec(GridLayout.UNDEFINED);
+            lp.setMargins(2, 2, 2, 2);
+            empty.setLayoutParams(lp);
+            gridCalendar.addView(empty);
+        }
+
+        for (int day = 1; day <= daysInMonth; day++) {
+            final int d = day;
+            boolean isToday = (year == todayYear && month == todayMonth && day == todayDay);
+            boolean isSelected = (day == selectedDay);
+            String dateKey = String.format("%02d/%02d/%04d", day, month + 1, year);
+            boolean hasEvent = eventMap.containsKey(dateKey);
+
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = 0;
+            lp.height = dpToPx(48);
+            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            lp.rowSpec = GridLayout.spec(GridLayout.UNDEFINED);
+            lp.setMargins(2, 2, 2, 2);
+            cell.setLayoutParams(lp);
+
+            TextView tvDay = new TextView(this);
+            tvDay.setText(String.valueOf(day));
+            tvDay.setGravity(Gravity.CENTER);
+            tvDay.setTextSize(14);
+
+            if (isSelected || isToday) {
+                cell.setBackgroundResource(R.drawable.cal_day_selected);
+                tvDay.setTextColor(Color.WHITE);
+                tvDay.setTypeface(null, Typeface.BOLD);
+            } else {
+                tvDay.setTextColor(Color.WHITE);
+            }
+
+            cell.addView(tvDay);
+
+            if (hasEvent) {
+                View dot = new View(this);
+                dot.setBackgroundResource(R.drawable.cal_event_dot);
+                LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dpToPx(6), dpToPx(6));
+                dlp.gravity = Gravity.CENTER_HORIZONTAL;
+                dot.setLayoutParams(dlp);
+                cell.addView(dot);
+            }
+
+            cell.setOnClickListener(v -> {
+                selectedDay = d;
+                renderCalendar();
+                showEventsForDay(dateKey, eventMap);
+            });
+
+            gridCalendar.addView(cell);
+        }
+
+        // Show events for selected day
+        if (selectedDay > 0) {
+            String selKey = String.format("%02d/%02d/%04d", selectedDay, month + 1, year);
+            showEventsForDay(selKey, eventMap);
+        }
+    }
+
+    private void showEventsForDay(String dateKey, Map<String, List<String>> eventMap) {
+        containerEventos.removeAllViews();
+        tvSelectedDay.setText("Eventos: " + dateKey);
+
+        List<String> events = eventMap.get(dateKey);
+        if (events == null || events.isEmpty()) {
+            TextView tv = new TextView(this);
+            tv.setText("Sin eventos este día");
+            tv.setTextColor(0xFFAAAAAA);
+            tv.setTextSize(14);
+            containerEventos.addView(tv);
+            return;
+        }
+
+        for (String ev : events) {
+            View item = getLayoutInflater().inflate(R.layout.item_recordatorio, containerEventos, false);
+            ((TextView) item.findViewById(R.id.tvIcono)).setText("📌");
+            ((TextView) item.findViewById(R.id.tvRecordatorioTexto)).setText(ev);
+            containerEventos.addView(item);
+        }
+    }
+
+    private int dpToPx(int dp) {
+        return (int) (dp * getResources().getDisplayMetrics().density);
+    }
+}

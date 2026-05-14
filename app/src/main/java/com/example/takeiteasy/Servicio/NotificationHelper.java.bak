@@ -1,0 +1,147 @@
+package com.example.takeiteasy.Servicio;
+
+import android.app.AlarmManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import com.example.takeiteasy.model.Actividad.Actividad;
+import com.example.takeiteasy.model.Actividad.Parcial;
+import com.example.takeiteasy.model.Actividad.Quiz;
+import com.example.takeiteasy.model.Materia.Materia;
+import com.example.takeiteasy.model.Persona.Estudiante;
+import com.example.takeiteasy.Servicio.ListaEnlazada.Nodo;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+
+public class NotificationHelper {
+
+    public static final String CHANNEL_ID    = "takeiteasy_entregas";
+    public static final String CHANNEL_NAME  = "Entregas próximas";
+    public static final String CHANNEL_DESC  = "Recordatorios de actividades con fecha próxima";
+
+    /** Llama esto en MainActivity / HomeActivity para crear el canal (solo necesario 1 vez, Android 8+) */
+    public static void crearCanal(Context ctx) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel canal = new NotificationChannel(
+                    CHANNEL_ID,
+                    CHANNEL_NAME,
+                    NotificationManager.IMPORTANCE_HIGH
+            );
+            canal.setDescription(CHANNEL_DESC);
+            canal.enableVibration(true);
+            NotificationManager nm = ctx.getSystemService(NotificationManager.class);
+            if (nm != null) nm.createNotificationChannel(canal);
+        }
+    }
+
+    /**
+     * Programa una alarma para cada actividad pendiente que vence mañana o hoy.
+     * Cancela las alarmas de actividades ya completadas.
+     */
+    public static void programarAlarmas(Context ctx, Estudiante estudiante) {
+        if (estudiante == null || estudiante.getMateriasCursando() == null) return;
+        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        Calendar hoy = Calendar.getInstance();
+        hoy.set(Calendar.HOUR_OF_DAY, 0);
+        hoy.set(Calendar.MINUTE, 0);
+        hoy.set(Calendar.SECOND, 0);
+        hoy.set(Calendar.MILLISECOND, 0);
+
+        int notifId = 1000;
+        Nodo<Materia> nM = estudiante.getMateriasCursando().getCabeza();
+        while (nM != null) {
+            Materia m = nM.getDato();
+            if (m.getActividades() != null) {
+                Nodo<Actividad> nA = m.getActividades().getCabeza();
+                while (nA != null) {
+                    Actividad a = nA.getDato();
+
+                    // Cancelar alarma si ya está completada
+                    if ("C".equals(a.getEstado())) {
+                        cancelarAlarma(ctx, am, notifId);
+                        notifId++;
+                        nA = nA.getSiguiente();
+                        continue;
+                    }
+
+                    try {
+                        Date fechaAct = sdf.parse(a.getFechaEntrega());
+                        if (fechaAct == null) { notifId++; nA = nA.getSiguiente(); continue; }
+
+                        Calendar calAct = Calendar.getInstance();
+                        calAct.setTime(fechaAct);
+                        calAct.set(Calendar.HOUR_OF_DAY, 0);
+                        calAct.set(Calendar.MINUTE, 0);
+                        calAct.set(Calendar.SECOND, 0);
+                        calAct.set(Calendar.MILLISECOND, 0);
+
+                        // Días de diferencia
+                        long diffMs = calAct.getTimeInMillis() - hoy.getTimeInMillis();
+                        long diffDias = diffMs / (1000 * 60 * 60 * 24);
+
+                        String tipo = (a instanceof Parcial) ? "Parcial" :
+                                      (a instanceof Quiz)   ? "Quiz" : "Taller";
+
+                        // Notificar si vence hoy (urgente) o mañana (aviso)
+                        if (diffDias == 0 || diffDias == 1) {
+                            // Dispara a las 8:00 AM del día correspondiente (o ahora + 5s si ya pasó)
+                            Calendar trigger = Calendar.getInstance();
+                            trigger.setTime(fechaAct);
+                            trigger.set(Calendar.HOUR_OF_DAY, 8);
+                            trigger.set(Calendar.MINUTE, 0);
+                            trigger.set(Calendar.SECOND, 0);
+
+                            if (trigger.before(Calendar.getInstance())) {
+                                // Si la hora ya pasó, dispara en 5 segundos
+                                trigger = Calendar.getInstance();
+                                trigger.add(Calendar.SECOND, 5);
+                            }
+
+                            String titulo = diffDias == 0
+                                    ? "⚠️ Entrega HOY: " + tipo
+                                    : "📅 Entrega mañana: " + tipo;
+                            String cuerpo = m.getNombre() + " · " + a.getFechaEntrega();
+
+                            Intent intent = new Intent(ctx, NotificationReceiver.class);
+                            intent.putExtra("titulo", titulo);
+                            intent.putExtra("cuerpo", cuerpo);
+                            intent.putExtra("notif_id", notifId);
+
+                            PendingIntent pi = PendingIntent.getBroadcast(
+                                    ctx, notifId, intent,
+                                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                            );
+
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && am.canScheduleExactAlarms()) {
+                                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger.getTimeInMillis(), pi);
+                            } else {
+                                am.set(AlarmManager.RTC_WAKEUP, trigger.getTimeInMillis(), pi);
+                            }
+                        }
+                    } catch (Exception ignored) {}
+
+                    notifId++;
+                    nA = nA.getSiguiente();
+                }
+            }
+            nM = nM.getSiguiente();
+        }
+    }
+
+    private static void cancelarAlarma(Context ctx, AlarmManager am, int notifId) {
+        Intent intent = new Intent(ctx, NotificationReceiver.class);
+        PendingIntent pi = PendingIntent.getBroadcast(
+                ctx, notifId, intent,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (pi != null) am.cancel(pi);
+    }
+}

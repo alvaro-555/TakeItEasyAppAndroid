@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginBottom="6dp"
+    android:padding="10dp"
+    android:background="#252525">
+
+    <!-- Checkbox grande y visible -->
+    <CheckBox
+        android:id="@+id/cbActividadDone"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:buttonTint="#00BCD4"
+        android:scaleX="1.3"
+        android:scaleY="1.3"
+        android:layout_marginEnd="12dp"
+        android:layout_marginStart="2dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Nombre / descripción -->
+        <TextView
+            android:id="@+id/tvActividadNombre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Taller de derivadas"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Fecha de entrega -->
+        <TextView
+            android:id="@+id/tvActividadFecha"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📅 01/06/2026"
+            android:textColor="#AAAAAA"
+            android:textSize="12sp"
+            android:layout_marginTop="2dp" />
+
+        <!-- Calificación (visible solo si fue ingresada) -->
+        <TextView
+            android:id="@+id/tvActividadNota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⭐ 4.5"
+            android:textColor="#FFC107"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Columna derecha: badge tipo + hint -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:layout_marginStart="6dp">
+
+        <TextView
+            android:id="@+id/tvActividadTipo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Taller"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:padding="4dp" />
+
+        <!-- Hint de long press -->
+        <TextView
+            android:id="@+id/tvHintNota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="mantén para\ningresar nota"
+            android:textColor="#666666"
+            android:textSize="9sp"
+            android:gravity="end"
+            android:layout_marginTop="3dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

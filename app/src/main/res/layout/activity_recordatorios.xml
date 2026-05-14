@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2C2C2C">
+
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="#1A1A1A">
+        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="←" android:textColor="#FFFFFF"
+            android:textSize="22sp" android:layout_marginEnd="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🔔 Recordatorios" android:textColor="#FFFFFF"
+            android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <LinearLayout android:id="@+id/containerRecordatorios"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="20dp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="📋 Seguimiento"
+                android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <TextView android:id="@+id/btnCompletadas" android:layout_width="match_parent"
+                android:layout_height="50dp" android:background="@drawable/badge_green"
+                android:text="✅ Completadas" android:textColor="#FFFFFF"
+                android:textSize="15sp" android:textStyle="bold" android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <TextView android:id="@+id/btnPendientes" android:layout_width="match_parent"
+                android:layout_height="50dp" android:background="@drawable/badge_orange"
+                android:text="⏳ Pendientes" android:textColor="#FFFFFF"
+                android:textSize="15sp" android:textStyle="bold" android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <TextView android:id="@+id/btnAtrasadas" android:layout_width="match_parent"
+                android:layout_height="50dp" android:background="@drawable/badge_red"
+                android:text="❌ Atrasadas" android:textColor="#FFFFFF"
+                android:textSize="15sp" android:textStyle="bold" android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout android:id="@+id/containerSeguimiento"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

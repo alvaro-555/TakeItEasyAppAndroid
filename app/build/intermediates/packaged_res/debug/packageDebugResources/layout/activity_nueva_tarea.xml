@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2C2C2C">
+
+    <!-- Header fijo fuera del scroll (status-bar-aware) -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:background="#1A1A1A">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="←"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:layout_marginEnd="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📝 Nueva tarea"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Nombre:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/etNombreTarea" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/edittext_bg"
+            android:hint="Escribe el nombre" android:textColorHint="#888888"
+            android:textColor="#FFFFFF" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:inputType="text" android:layout_marginBottom="16dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Materia:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <Spinner android:id="@+id/spinnerMateria" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/spinner_bg"
+            android:layout_marginBottom="16dp" android:popupBackground="#3A3A3A" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Tipo:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <Spinner android:id="@+id/spinnerTipo" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/spinner_bg"
+            android:layout_marginBottom="16dp" android:popupBackground="#3A3A3A" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Fecha:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/etFecha" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/edittext_bg"
+            android:hint="DD/MM/AAAA" android:textColorHint="#888888"
+            android:textColor="#FFFFFF" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:inputType="date" android:focusable="false" android:layout_marginBottom="16dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Hora:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/etHora" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/edittext_bg"
+            android:hint="HH:MM" android:textColorHint="#888888"
+            android:textColor="#FFFFFF" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:inputType="time" android:focusable="false" android:layout_marginBottom="16dp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Prioridad:" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="10dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="16dp">
+
+            <RadioGroup android:id="@+id/rgPrioridad" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal">
+
+                <RadioButton android:id="@+id/rbAlta" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Alta"
+                    android:textColor="#4CAF50" android:buttonTint="#4CAF50"
+                    android:layout_marginEnd="16dp" />
+
+                <RadioButton android:id="@+id/rbMedia" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Media"
+                    android:textColor="#FF9800" android:buttonTint="#FF9800"
+                    android:layout_marginEnd="16dp" />
+
+                <RadioButton android:id="@+id/rbBaja" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="Baja"
+                    android:textColor="#F44336" android:buttonTint="#F44336" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Descripción (opcional):" android:textColor="#FFFFFF" android:textSize="15sp"
+            android:textStyle="bold" android:layout_marginBottom="6dp" />
+        <EditText android:id="@+id/etDescripcion" android:layout_width="match_parent"
+            android:layout_height="80dp" android:background="@drawable/edittext_bg"
+            android:hint="Detalles de la tarea" android:textColorHint="#888888"
+            android:textColor="#FFFFFF" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:inputType="textMultiLine" android:gravity="top" android:layout_marginBottom="24dp" />
+
+        <Button android:id="@+id/btnGuardar" android:layout_width="match_parent"
+            android:layout_height="52dp" android:background="@drawable/btn_blue_bg"
+            android:text="GUARDAR" android:textColor="#FFFFFF"
+            android:textStyle="bold" android:textSize="16sp" />
+
+        <View android:layout_width="match_parent" android:layout_height="20dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

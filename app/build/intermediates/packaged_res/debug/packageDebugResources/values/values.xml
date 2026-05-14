@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_purple">#7B1FA2</color>
+    <color name="bg_card">#3A3A3A</color>
+    <color name="bg_card_light">#4A4A4A</color>
+    <color name="bg_dark">#2C2C2C</color>
+    <color name="black">#000000</color>
+    <color name="btn_teal">#26C6DA</color>
+    <color name="colorAccent">#7B1FA2</color>
+    <color name="colorPrimary">#00BCD4</color>
+    <color name="colorPrimaryDark">#0097A7</color>
+    <color name="green_complete">#4CAF50</color>
+    <color name="nav_bar">#1A1A1A</color>
+    <color name="orange_pending">#FF9800</color>
+    <color name="primary_blue">#1565C0</color>
+    <color name="primary_teal">#00BCD4</color>
+    <color name="primary_teal_dark">#0097A7</color>
+    <color name="priority_high">#4CAF50</color>
+    <color name="priority_low">#F44336</color>
+    <color name="priority_medium">#FF9800</color>
+    <color name="red_late">#F44336</color>
+    <color name="text_gray">#999999</color>
+    <color name="text_light_gray">#CCCCCC</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="yellow_warning">#FFC107</color>
+    <string name="agregar_materia">Agregar Materia</string>
+    <string name="alta">Alta</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="app_name">Take it Easy</string>
+    <string name="atrasadas">Atrasadas</string>
+    <string name="baja">Baja</string>
+    <string name="calendario">Calendario</string>
+    <string name="carrera">Carrera</string>
+    <string name="completadas">Completadas</string>
+    <string name="correo">Correo electrónico</string>
+    <string name="edad">Edad</string>
+    <string name="fecha">Fecha:</string>
+    <string name="guardar">Guardar</string>
+    <string name="horario">Horario (ej: Lunes 8:00 am)</string>
+    <string name="inicio">Inicio</string>
+    <string name="login">Iniciar Sesión</string>
+    <string name="login_title">Take it Easy</string>
+    <string name="materia">Materia:</string>
+    <string name="materias">Mis Materias</string>
+    <string name="media">Media</string>
+    <string name="no_tienes_cuenta">¿No tienes cuenta?</string>
+    <string name="nombre">Nombre:</string>
+    <string name="nombres">Nombres</string>
+    <string name="nueva_tarea">Nueva tarea</string>
+    <string name="parcial">Parcial</string>
+    <string name="password">Contraseña</string>
+    <string name="pendientes">Pendientes</string>
+    <string name="prioridad">Prioridad:</string>
+    <string name="profesor">Nombre del profesor</string>
+    <string name="progreso">Progreso</string>
+    <string name="quiz">Quiz</string>
+    <string name="recordatorios">Recordatorios</string>
+    <string name="register">Registrarse</string>
+    <string name="seguimiento">Seguimiento</string>
+    <string name="seleccionar">Seleccionar</string>
+    <string name="semestre">Semestre</string>
+    <string name="sin_actividades">Sin actividades</string>
+    <string name="sin_materias">No hay materias aún</string>
+    <string name="taller">Taller</string>
+    <string name="tipo_actividad">Tipo:</string>
+    <string name="tipo_doc">Tipo de documento</string>
+    <string name="username">Usuario</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <style name="CardStyle">
+        <item name="android:background">@drawable/card_bg</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+    <style name="Theme.TakeItEasy" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_teal</item>
+        <item name="colorPrimaryVariant">@color/primary_teal_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent_purple</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/nav_bar</item>
+    </style>
+    <style name="TitleFont" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+</resources>

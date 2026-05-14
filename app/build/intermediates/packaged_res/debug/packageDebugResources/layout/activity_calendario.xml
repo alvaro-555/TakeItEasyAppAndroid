@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2C2C2C">
+
+    <LinearLayout android:id="@+id/headerBar" android:layout_width="match_parent" android:layout_height="60dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:background="#1A1A1A">
+        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="←"
+            android:textColor="#FFFFFF" android:textSize="22sp" android:layout_marginEnd="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📅 Calendario" android:textColor="#FFFFFF"
+            android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Month header -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+                <TextView android:id="@+id/btnPrevMonth" android:layout_width="40dp"
+                    android:layout_height="40dp" android:text="‹" android:textColor="#00BCD4"
+                    android:textSize="28sp" android:gravity="center" />
+                <TextView android:id="@+id/tvMonthYear" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Mayo 2026" android:textColor="#FFFFFF"
+                    android:textSize="18sp" android:textStyle="bold" android:gravity="center" />
+                <TextView android:id="@+id/btnNextMonth" android:layout_width="40dp"
+                    android:layout_height="40dp" android:text="›" android:textColor="#00BCD4"
+                    android:textSize="28sp" android:gravity="center" />
+            </LinearLayout>
+
+            <!-- Day headers -->
+            <GridLayout android:id="@+id/gridDayHeaders" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:columnCount="7"
+                android:layout_marginBottom="4dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Dom" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Lun" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Mar" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Mié" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Jue" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Vie" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_columnWeight="1" android:text="Sáb" android:gravity="center"
+                    android:textColor="#00BCD4" android:textSize="12sp" android:textStyle="bold" />
+            </GridLayout>
+
+            <!-- Calendar grid (filled programmatically) -->
+            <GridLayout android:id="@+id/gridCalendar" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:columnCount="7"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Events for selected day -->
+            <TextView android:id="@+id/tvSelectedDay"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Eventos del día" android:textColor="#FFFFFF"
+                android:textSize="17sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+
+            <LinearLayout android:id="@+id/containerEventos"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

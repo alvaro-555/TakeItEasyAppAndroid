@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#3A3A3A"
+    android:padding="20dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="➕ Agregar Materia" android:textColor="#FFFFFF"
+        android:textSize="18sp" android:textStyle="bold" android:layout_marginBottom="16dp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Nombre de la materia" android:textColor="#CCCCCC"
+        android:textSize="13sp" android:layout_marginBottom="4dp" />
+    <EditText android:id="@+id/etNombreMateria" android:layout_width="match_parent"
+        android:layout_height="48dp" android:background="@drawable/edittext_bg"
+        android:hint="Ej: Matemáticas" android:textColorHint="#888888"
+        android:textColor="#FFFFFF" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:inputType="text" android:layout_marginBottom="12dp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Horario" android:textColor="#CCCCCC"
+        android:textSize="13sp" android:layout_marginBottom="4dp" />
+    <EditText android:id="@+id/etHorarioMateria" android:layout_width="match_parent"
+        android:layout_height="48dp" android:background="@drawable/edittext_bg"
+        android:hint="Ej: Lunes 8:00 am" android:textColorHint="#888888"
+        android:textColor="#FFFFFF" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:inputType="text" android:layout_marginBottom="12dp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Nombre del profesor" android:textColor="#CCCCCC"
+        android:textSize="13sp" android:layout_marginBottom="4dp" />
+    <EditText android:id="@+id/etProfesor" android:layout_width="match_parent"
+        android:layout_height="48dp" android:background="@drawable/edittext_bg"
+        android:hint="Nombre del docente" android:textColorHint="#888888"
+        android:textColor="#FFFFFF" android:paddingStart="12dp" android:paddingEnd="12dp"
+        android:inputType="textPersonName" android:layout_marginBottom="20dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/btnCancelar" android:layout_width="0dp"
+            android:layout_height="46dp" android:layout_weight="1"
+            android:background="@drawable/edittext_bg"
+            android:text="Cancelar" android:textColor="#CCCCCC"
+            android:layout_marginEnd="8dp" />
+        <Button android:id="@+id/btnAgregarMateria" android:layout_width="0dp"
+            android:layout_height="46dp" android:layout_weight="1"
+            android:background="@drawable/btn_teal_bg"
+            android:text="Agregar" android:textColor="#FFFFFF" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

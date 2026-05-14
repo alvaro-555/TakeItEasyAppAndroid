@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#2C2C2C">
+
+    <LinearLayout android:id="@+id/headerBar" android:layout_width="match_parent" android:layout_height="60dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:background="#1A1A1A">
+        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="←"
+            android:textColor="#FFFFFF" android:textSize="22sp" android:layout_marginEnd="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="📊 Progreso" android:textColor="#FFFFFF"
+            android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- Stats cards -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:background="@drawable/card_bg"
+                    android:orientation="vertical" android:gravity="center"
+                    android:padding="16dp" android:layout_marginEnd="8dp">
+                    <TextView android:id="@+id/tvTotalActividades"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#00BCD4"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Total" android:textColor="#CCCCCC" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:background="@drawable/card_bg"
+                    android:orientation="vertical" android:gravity="center"
+                    android:padding="16dp" android:layout_marginStart="8dp">
+                    <TextView android:id="@+id/tvCompletadas"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#4CAF50"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Completadas" android:textColor="#CCCCCC" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="20dp">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:background="@drawable/card_bg"
+                    android:orientation="vertical" android:gravity="center"
+                    android:padding="16dp" android:layout_marginEnd="8dp">
+                    <TextView android:id="@+id/tvPendientes"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#FF9800"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Pendientes" android:textColor="#CCCCCC" android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:background="@drawable/card_bg"
+                    android:orientation="vertical" android:gravity="center"
+                    android:padding="16dp" android:layout_marginStart="8dp">
+                    <TextView android:id="@+id/tvAtrasadas"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textColor="#F44336"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Atrasadas" android:textColor="#CCCCCC" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Progress bar -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/card_bg" android:orientation="vertical"
+                android:padding="16dp" android:layout_marginBottom="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Progreso general" android:textColor="#FFFFFF"
+                    android:textSize="15sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+                <ProgressBar android:id="@+id/progressGeneral"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="16dp"
+                    android:progress="0" android:max="100"
+                    android:progressTint="#4CAF50"
+                    android:progressBackgroundTint="#4A4A4A" android:layout_marginBottom="6dp" />
+                <TextView android:id="@+id/tvPorcentaje"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="0% completado" android:textColor="#4CAF50"
+                    android:textSize="13sp" android:layout_gravity="end" />
+            </LinearLayout>
+
+            <!-- Per-materia breakdown -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Por materia" android:textColor="#FFFFFF"
+                android:textSize="17sp" android:textStyle="bold" android:layout_marginBottom="10dp" />
+
+            <LinearLayout android:id="@+id/containerMateriaProgreso"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
